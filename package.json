@@ -1,0 +1,33 @@
+{
+  "name": "vintools-tracking-for-commerce7-and-mailchimp",
+  "version": "1.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "description": "Mailchimp onsite tracking for Commerce7 stores on WordPress",
+  "scripts": {
+    "build": "wp-scripts build && npm run build:script",
+    "start": "wp-scripts start",
+    "plugin-zip": "wp-scripts plugin-zip",
+    "spec": "node tests/spec.cjs",
+    "audit:prod": "npm audit --omit=dev",
+    "update-check": "npm outdated",
+    "build:script": "terser assets/onsite-tracking.js --compress --mangle --output build/onsite-tracking.js",
+    "build:cdn": "terser hosted/loader.js assets/onsite-tracking.js --compress --mangle --output dist/onsite-tracking.min.js",
+    "build:all": "npm run build && npm run build:cdn",
+    "test:cdn": "npm run build:all && node tests/cdn.cjs"
+  },
+  "files": [
+    "vintools-tracking-for-commerce7-and-mailchimp.php",
+    "uninstall.php",
+    "readme.txt",
+    "assets",
+    "build",
+    "!build/style-index-rtl.css",
+    "src"
+  ],
+  "devDependencies": {
+    "@wordpress/scripts": "^36.0.0",
+    "playwright": "^1.65.1",
+    "terser": "^5.51.4"
+  }
+}
